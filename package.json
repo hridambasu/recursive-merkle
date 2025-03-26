@@ -1,0 +1,14 @@
+{
+  "name": "recursive-merkle",
+  "type": "module",
+    "scripts": {
+    "test": "ts-node src/testMerkle.ts"
+  },
+  "dependencies": {
+    "o1js": "^0.12.2"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.2"
+  }
+}
