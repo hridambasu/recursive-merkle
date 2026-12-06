@@ -1,14 +1,62 @@
 {
   "name": "recursive-merkle",
+  "version": "1.0.0",
+  "description": "Recursive zk-SNARK in o1js that proves an arbitrarily long sequence of Merkle tree reads and writes",
+  "keywords": [
+    "o1js",
+    "mina",
+    "zero-knowledge",
+    "zk-snark",
+    "recursion",
+    "merkle-tree",
+    "pickles"
+  ],
+  "author": "Hridam Basu",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hridambasu/recursive-merkle.git"
+  },
+  "homepage": "https://github.com/hridambasu/recursive-merkle#readme",
+  "bugs": {
+    "url": "https://github.com/hridambasu/recursive-merkle/issues"
+  },
   "type": "module",
-    "scripts": {
-    "test": "ts-node src/testMerkle.ts"
+  "main": "./dist/src/index.js",
+  "exports": {
+    ".": "./dist/src/index.js"
+  },
+  "files": [
+    "dist/src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "prepare": "npm run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build && node --test --test-reporter=spec \"dist/test/*.test.js\"",
+    "test:prove": "npm run build && node --test --test-reporter=spec --test-timeout=3600000 \"dist/test/integration/*.test.js\"",
+    "demo": "npm run build && node dist/examples/demo.js",
+    "demo:fast": "npm run build && node dist/examples/demo.js --no-proofs",
+    "analyze": "npm run build && node dist/examples/analyze.js"
   },
   "dependencies": {
-    "o1js": "^0.12.2"
+    "o1js": "^3.1.0"
   },
   "devDependencies": {
-    "ts-node": "^10.9.2",
-    "typescript": "^5.8.2"
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.7",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0"
   }
 }

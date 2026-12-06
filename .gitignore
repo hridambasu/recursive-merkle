@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Logs and coverage
+*.log
+coverage/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
